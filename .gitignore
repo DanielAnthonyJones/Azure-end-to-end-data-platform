@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Coursework additions ---
+
+data/**
+!data/**/
+!data/**/.gitkeep
+
+docs/evidence/**
+!docs/evidence/**/
+!docs/evidence/**/.gitkeep
+
+.env
+.vscode/
+spark-warehouse/
+metastore_db/
+derby.log
