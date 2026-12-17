@@ -19,7 +19,10 @@ def get_spark():
         SparkSession.builder.appName("SalesLakehouse")  # starts configuration
         .master("local[*]")  # run on this PC, using all CPU cores
         .config("spark.sql.shuffle.partitions", "8")
-        # For Delta Lake commands suchs as MERGE
+        .config(
+            "spark.sql.session.timeZone", "UTC"
+        )  # For identical timestamps across devices
+        # For Delta Lake commands such as MERGE
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
         .config(
             "spark.sql.catalog.spark_catalog",
