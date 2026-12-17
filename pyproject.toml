@@ -6,9 +6,11 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    "kaggle>=2.2.5",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
+    "six>=1.17.0",
 ]
 
 [tool.pytest.ini_options]
