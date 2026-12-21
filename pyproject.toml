@@ -7,9 +7,11 @@ dependencies = [
     "azure-eventhub>=5.15.1",
     "delta-spark>=4.0,<4.1",
     "pandas>=3.1.2",
+    "plotly>=7.2.0",
     "pyarrow>=26.0.1",
     "pyspark>=4.0,<4.1",
     "python-dotenv>=1.2.4",
+    "streamlit>=1.69.0",
 ]
 
 [dependency-groups]
