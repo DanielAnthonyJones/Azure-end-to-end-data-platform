@@ -1,0 +1,32 @@
+
+SilverSales
+| count
+
+//  95th percentile price and mean satisfaction by category
+SilverSales
+| where isnotnull(primary_metric) and isnotnull(secondary_metric)
+| summarize records = count(),
+            p95_price = percentile(primary_metric, 95),
+            mean_satisfaction = avg(secondary_metric)
+    by category
+| project category, records,
+          p95_price_usd = round(p95_price, 2),
+          mean_satisfaction_1_to_5 = round(mean_satisfaction, 2)
+| order by category asc
+
+//  word search
+SilverSales
+| where summary_context has_any ("Samsung", "Apple", "Smart")
+| summarize matches = count() by category, ProductBrand
+| order by matches desc
+
+// For explaining term index behaviour
+SilverSales
+| summarize has_smart = countif(summary_context has "Smart"),
+            contains_smart = countif(summary_context contains "Smart")
+
+// Not real
+SilverSales
+| summarize records = count() by day = bin(event_timestamp, 1d), category
+| order by day asc, category asc
+| render timechart
