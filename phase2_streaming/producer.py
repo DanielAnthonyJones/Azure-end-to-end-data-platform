@@ -23,6 +23,7 @@ SCHEMA_VERSION = 1  # Lecture 8 suggests versions
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("producer")
+logging.getLogger("azure").setLevel(logging.WARNING)
 
 
 def load_csv(path):
